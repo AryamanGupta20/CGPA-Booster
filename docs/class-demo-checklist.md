@@ -35,3 +35,10 @@ Record failures as issues. Completing this checklist is a practical check, not a
 ## Record issues
 
 For each problem, note the page, steps, expected result, actual result, browser and time. Remove personal details from screenshots before sharing them.
+
+## If the live demo has a problem
+
+- Keep a short screen recording or note of the error without capturing private student data.
+- Use screenshots or a saved walkthrough from a test account to explain the intended flow.
+- Tell the audience which part could not be confirmed live; do not present a mockup as a working feature.
+- After the presentation, reproduce the issue and record the fix before trying the demo again.
