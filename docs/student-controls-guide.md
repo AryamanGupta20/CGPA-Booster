@@ -10,6 +10,9 @@ Use **Search** in the bottom toolbar. Search for course, exam, placement, résum
 - Keyboard users can use **Skip to content**.
 - Reduced-motion preferences limit the utility animations.
 
+## Notifications
+Browser alerts are optional and depend on the browser and device. Choose them only if you want them. You can turn them off in the site's notification settings or in the browser's settings for this site. Email alerts are a separate choice. Do not include private details in notification previews that may appear on a locked screen.
+
 ## Account help
 Use **Help** for contact details and account recovery. Save the recovery code shown after signup in a safe place. Do not include it, passwords or private keys in support messages.
 
