@@ -9,3 +9,7 @@ The Round practice tab offers aptitude/reasoning, technical, debugging/troublesh
 Students browse or practise one question at a time. Answers must be entered before the guide is revealed. Self-review criteria vary for aptitude and debugging. The selected round, typed answers, reveal state and self-review checks persist privately through the existing state endpoint. No AI grading, code execution or claim about a particular company's actual rounds.
 
 Tests cover every role's debugging scenario, switching rounds and languages, answer preservation, restored selection and server option validation. Visual phone/browser checks remain unverified because the earlier automatic browser approval review hit a usage limit.
+
+## Make practice specific to an application
+
+Read the current job description and list the skills and responsibilities it names. Pick one matching practice round, answer without notes first, then compare your response with the guide. Treat the guide as a prompt for self-review; employers may use different questions and selection steps.
