@@ -9,3 +9,7 @@ Career checkpoints save a project link, personal contribution notes and five sel
 All fields use the existing private versioned state endpoint. Older clients preserve study and evidence fields. Shared portfolios exclude study, resume and checkpoint data.
 
 Tests cover scheduling capacity and dates, completion and rescheduling, screen actions, backend validation and private data isolation. Local browser previews use fictional state; they do not prove production account persistence.
+
+## Before relying on a plan
+
+Check every date against the official datesheet and every unit against the current syllabus. Review the generated workload before starting; reduce or move tasks that do not fit your real day. Playlist matches and search links are suggestions, so open each resource and confirm it teaches the topic you need.
