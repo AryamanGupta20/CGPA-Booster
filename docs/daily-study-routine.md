@@ -7,3 +7,7 @@
 5. If you fall behind, update your estimates and rebuild the plan instead of trying to fit every missed task into one day.
 
 Use this routine as a suggestion. Adjust it around classes, rest and your own learning needs.
+
+## If the day changes
+
+Choose the one task that matters most, move the rest to open time, and keep your sleep and class commitments in view. If you cannot study, write down the next small step so it is easier to restart tomorrow. The plan should support learning, not become a source of guilt.
