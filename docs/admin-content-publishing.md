@@ -17,3 +17,6 @@ Core course/video edits, placement edits, support-request status changes and cam
 
 ## After publishing
 Open the affected student tool, check the wording and link, and verify that it works on a phone-sized screen. If a mistake appears, return the item to Draft while correcting it.
+
+## Notice images
+Use images you created, have permission to use, or that are clearly licensed for this purpose. Add a short alternative description for meaningful images. Check that text remains readable over the background on both phone and desktop, and preview the student view before publishing.
