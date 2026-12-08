@@ -21,3 +21,7 @@ Renaming a file extension does not convert its contents. Password-protected or m
 If storage is unavailable, submit the description without files or try later. Include enough detail for the administrator to understand the problem.
 
 Files are checked for expected signatures and Office container entries. This is not an antivirus scan. Avoid uploading passwords, recovery codes or unrelated personal documents.
+
+## Before attaching a screenshot or document
+
+Crop it to the part that explains the issue. Hide student IDs, email addresses, phone numbers, marks, account pages, and other people's names unless they are needed for the request. Remove document comments or hidden sheets that are not relevant.
