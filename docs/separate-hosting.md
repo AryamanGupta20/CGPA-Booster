@@ -20,3 +20,8 @@ Rollback: revert the cutover commit to the prior combined configuration and depl
 The backend does not need ADMIN_SETUP_TOKEN for the already-created admin to log in. Owner account creation remains blocked without a setup secret; do not add a public setup code. The old public Worker may retain its encrypted unused setup secret until removed in Cloudflare.
 
 Not included: verified email, admin MFA, bot challenges, or proof of million-user capacity. Recovery codes remain the password recovery method. Local load tests do not establish hosted capacity. Monitor free-plan limits before expanding usage.
+
+
+## Project name and hosting names
+
+The site brand is CGPA Booster. Existing Cloudflare Worker names and the workers.dev address still use the earlier project name. They are live service identifiers, not student-facing branding; changing them would require a planned hosting and link migration, so keep them unchanged unless that migration is prepared.
