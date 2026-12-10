@@ -34,7 +34,7 @@ async function loginResponse(user,db,request,extra={}){
   db.prepare('UPDATE users SET last_login=?,login_count=login_count+1 WHERE id=? AND EXISTS (SELECT 1 FROM sessions WHERE token_hash=?)').bind(stamp,user.id,tokenHash),
   db.prepare('INSERT INTO login_events(id,user_id,created_at) SELECT ?,?,? WHERE EXISTS (SELECT 1 FROM sessions WHERE token_hash=?)').bind(crypto.randomUUID(),user.id,stamp,tokenHash)
  ]);
- if(!results[0].meta.changes){if(await first(db,'SELECT 1 FROM account_suspensions WHERE user_id=?',user.id))fail('This account is suspended. Contact Campus Orbit administration.',403);fail('Your account changed during sign-in. Please log in again.',401);}
+ if(!results[0].meta.changes){if(await first(db,'SELECT 1 FROM account_suspensions WHERE user_id=?',user.id))fail('This account is suspended. Contact CGPA Booster administration.',403);fail('Your account changed during sign-in. Please log in again.',401);}
  await run(db,'DELETE FROM sessions WHERE expires_at<?',Date.now());
  const cookie=`campus_session=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=604800${new URL(request.url).protocol==='https:'?'; Secure':''}`;
  return json({user:publicUser({...user,last_login:stamp,login_count:user.login_count+1}),...extra},200,{'Set-Cookie':cookie});
