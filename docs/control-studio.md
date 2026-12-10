@@ -1,4 +1,4 @@
-# Campus Orbit Control Studio
+# CGPA Booster Control Studio
 
 Open the website, log in with the owner account, and choose Admin dashboard → Control Studio.
 
@@ -15,7 +15,7 @@ Student controls can search accounts and suspend or unblock them. Suspension rev
 The administrator's public card is marked Founder & Admin using server-authorized role data. Email and other private fields are not copied to public profiles.
 
 ## Moderation
-Notice: Campus Orbit administrators can read and review messages to investigate abuse, harassment or other misconduct.
+Notice: CGPA Booster administrators can read and review messages to investigate abuse, harassment or other misconduct.
 
 Both students must accept moderation-v1 before new messages can be sent. Those new messages are tagged as eligible for moderation. Earlier private messages are never backfilled into this set. The admin selects an eligible conversation and enters a reason. Every review is stored in the admin activity log. This does not grant an admin account ordinary participant access to other people's private inbox endpoints.
 
