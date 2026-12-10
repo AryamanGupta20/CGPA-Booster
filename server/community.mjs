@@ -4,7 +4,7 @@ import {CHAT_NOTICE,CHAT_VERSION} from './studio.mjs';
 export async function community(request,db,user,h){
  const {path,method,body,json,text,fail,run,first,all,rate,urlSafe,now}=h;
  if(!path.startsWith('/community')&&path!=='/admin/noticeboard')return null;
- if(user.role==='admin')await run(db,'INSERT OR IGNORE INTO community_profiles(user_id,data,updated_at) VALUES (?,?,?)',user.id,JSON.stringify({name:user.name,role:'Founder & Admin',skills:'Campus Orbit',about:'Building Campus Orbit for students.',emoji:'🧑‍💻',photo:'',tone:'violet',course:'',github:'',linkedin:'',portfolio:''}),now());
+ if(user.role==='admin')await run(db,'INSERT OR IGNORE INTO community_profiles(user_id,data,updated_at) VALUES (?,?,?)',user.id,JSON.stringify({name:user.name,role:'Founder & Admin',skills:'CGPA Booster',about:'Building CGPA Booster for students.',emoji:'🧑‍💻',photo:'',tone:'violet',course:'',github:'',linkedin:'',portfolio:''}),now());
  const owner=await first(db,"SELECT id FROM users WHERE role='admin' ORDER BY created_at LIMIT 1");
  // Counts and badges come from trusted account records, never editable profile text.
  const decorate=async rows=>{
