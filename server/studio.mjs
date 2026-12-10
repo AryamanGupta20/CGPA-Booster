@@ -1,5 +1,5 @@
 import {cleanVisual} from './visual-schema.mjs';
-export const CHAT_NOTICE='Campus Orbit administrators can read and review messages to investigate abuse, harassment or other misconduct.';
+export const CHAT_NOTICE='CGPA Booster administrators can read and review messages to investigate abuse, harassment or other misconduct.';
 export const CHAT_VERSION='moderation-v1';
 export async function studio(request,db,user,h){
  const {path,method,body,json,text,fail,run,first,all,rate,urlSafe,now}=h;
