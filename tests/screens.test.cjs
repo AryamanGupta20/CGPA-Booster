@@ -78,7 +78,7 @@ await ctl.flush();assert.equal(writes.findLast(w=>w.path==='/state').data.data.r
 assert.equal(writes.findLast(w=>w.path==='/state').data.data.career.role,'frontend');
 await action('nav','courses');await action('course','bca');await action('course-tab','exams');assert(screen.innerHTML.includes('Exam Preparation'));await action('study-subject');await action('study-unit','0');
 for(const handler of root.handlers.input)handler({target:{dataset:{studyField:'subjects.0.name'},value:'DBMS'}});
-for(const handler of root.handlers.input)handler({target:{dataset:{studyField:'subjects.0.date'},value:'2026-11-20'}});
+for(const handler of root.handlers.input)handler({target:{dataset:{studyField:'subjects.0.date'},value:new Date(Date.now()+10*86400000).toISOString().slice(0,10)}});
 for(const handler of root.handlers.input)handler({target:{dataset:{studyField:'subjects.0.units.0.name'},value:'SQL'}});
 await action('study-plan');assert(screen.innerHTML.includes('Your study-time check'));assert(screen.innerHTML.includes('Search YouTube'));
 await action('nav','roadmaps');await action('tool-role','backend');assert(screen.innerHTML.includes('Project checkpoint'));
