@@ -31,9 +31,20 @@ jobs:
           const fs = require('node:fs');
           const report = JSON.parse(fs.readFileSync(`${process.env.RUNNER_TEMP}/npm-audit.json`, 'utf8'));
           const items = Object.entries(report.vulnerabilities || {});
-          if (!items.length) console.log('No package advisories reported.');
+          const summary = process.env.GITHUB_STEP_SUMMARY;
+          const counts = report.metadata?.vulnerabilities || {};
+          fs.appendFileSync(summary, '## Dependency security report\n\n');
+          fs.appendFileSync(summary, `Advisories: **${items.length}** (critical ${counts.critical || 0}, high ${counts.high || 0}, moderate ${counts.moderate || 0}, low ${counts.low || 0}).\n\n`);
+          if (!items.length) {
+            console.log('No package advisories reported.');
+            fs.appendFileSync(summary, 'No package advisories were reported.\n');
+          } else {
+            fs.appendFileSync(summary, '| Package | Severity | Direct | Affected versions | Fix available |\n| --- | --- | --- | --- | --- |\n');
+          }
           for (const [name, item] of items) {
             console.log(`${item.severity}: ${name}; direct=${item.isDirect}; range=${item.range}; fixAvailable=${JSON.stringify(item.fixAvailable)}`);
+            const fix = item.fixAvailable === true ? 'Yes' : item.fixAvailable ? JSON.stringify(item.fixAvailable) : 'No';
+            fs.appendFileSync(summary, `| ${name} | ${item.severity} | ${item.isDirect ? 'Yes' : 'No'} | ${item.range || 'Not listed'} | ${fix} |\n`);
           }
           NODE
       - name: Run tests
