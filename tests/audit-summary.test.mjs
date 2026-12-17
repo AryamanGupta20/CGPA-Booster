@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import { formatAuditSummary } from '../scripts/summarize-audit.mjs';
+
+const report = {
+  metadata: { vulnerabilities: { critical: 1, high: 1, moderate: 2, low: 0 } },
+  vulnerabilities: {
+    wrangler: { severity: 'high', isDirect: true, range: '4.0.0 - 4.172.0', fixAvailable: { name: 'wrangler', version: '4.173.1' } },
+    'unsafe|name': { severity: 'critical', isDirect: false, range: '1.0.0\n- 2.0.0', fixAvailable: false },
+  },
+};
+const summary = formatAuditSummary(report);
+assert.match(summary, /Advisories: \*\*2\*\* \(critical 1, high 1, moderate 2, low 0\)/);
+assert.match(summary, /\| wrangler \| high \| Yes \| 4\.0\.0 - 4\.172\.0 \| \{"name":"wrangler","version":"4\.173\.1"\} \|/);
+assert.match(summary, /\| unsafe name \| critical \| No \| 1\.0\.0 - 2\.0\.0 \| No \|/);
+assert.match(formatAuditSummary({ vulnerabilities: {} }), /No package advisories were reported\./);
+console.log('PASS: audit summary counts, fix details, clean reports and safe table cells.');

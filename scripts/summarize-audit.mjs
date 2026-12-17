@@ -1,0 +1,40 @@
+import fs from 'node:fs';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+function cell(value) {
+  return String(value ?? '').replace(/[|\r\n]/g, ' ').trim() || 'Not listed';
+}
+
+export function formatAuditSummary(report) {
+  const items = Object.entries(report?.vulnerabilities || {});
+  const counts = report?.metadata?.vulnerabilities || {};
+  const lines = [
+    '## Dependency security report',
+    '',
+    `Advisories: **${items.length}** (critical ${counts.critical || 0}, high ${counts.high || 0}, moderate ${counts.moderate || 0}, low ${counts.low || 0}).`,
+    '',
+  ];
+
+  if (!items.length) return [...lines, 'No package advisories were reported.', ''].join('\n');
+
+  lines.push('| Package | Severity | Direct | Affected versions | Fix available |');
+  lines.push('| --- | --- | --- | --- | --- |');
+  for (const [name, item] of items) {
+    const fix = item.fixAvailable === true ? 'Yes' : item.fixAvailable ? JSON.stringify(item.fixAvailable) : 'No';
+    lines.push(`| ${cell(name)} | ${cell(item.severity)} | ${item.isDirect ? 'Yes' : 'No'} | ${cell(item.range)} | ${cell(fix)} |`);
+  }
+  return `${lines.join('\n')}\n`;
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+  const reportPath = process.argv[2];
+  const summaryPath = process.env.GITHUB_STEP_SUMMARY;
+  if (!reportPath || !summaryPath) throw new Error('Usage: provide the audit JSON file and GITHUB_STEP_SUMMARY.');
+  const report = JSON.parse(fs.readFileSync(reportPath, 'utf8'));
+  fs.appendFileSync(summaryPath, formatAuditSummary(report));
+  for (const [name, item] of Object.entries(report.vulnerabilities || {})) {
+    console.log(`${item.severity}: ${name}; direct=${item.isDirect}; range=${item.range}; fixAvailable=${JSON.stringify(item.fixAvailable)}`);
+  }
+  if (!Object.keys(report.vulnerabilities || {}).length) console.log('No package advisories reported.');
+}
