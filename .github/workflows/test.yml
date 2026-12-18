@@ -27,6 +27,6 @@ jobs:
       - name: Report dependency advisories
         run: |
           npm audit --json > "$RUNNER_TEMP/npm-audit.json" || true
-          node scripts/summarize-audit.mjs "$RUNNER_TEMP/npm-audit.json"
+          node scripts/summarize-audit.mjs "$RUNNER_TEMP/npm-audit.json" --fail-on-high
       - name: Run tests
         run: npm test

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { formatAuditSummary } from '../scripts/summarize-audit.mjs';
+import { formatAuditSummary, hasBlockingFindings } from '../scripts/summarize-audit.mjs';
 
 const report = {
   metadata: { vulnerabilities: { critical: 1, high: 1, moderate: 2, low: 0 } },
@@ -9,8 +9,14 @@ const report = {
   },
 };
 const summary = formatAuditSummary(report);
-assert.match(summary, /Advisories: \*\*2\*\* \(critical 1, high 1, moderate 2, low 0\)/);
+assert.match(summary, /Affected packages: \*\*2\*\* \(critical 1, high 1, moderate 2, low 0\)/);
 assert.match(summary, /\| wrangler \| high \| Yes \| 4\.0\.0 - 4\.172\.0 \| \{"name":"wrangler","version":"4\.173\.1"\} \|/);
 assert.match(summary, /\| unsafe name \| critical \| No \| 1\.0\.0 - 2\.0\.0 \| No \|/);
 assert.match(formatAuditSummary({ vulnerabilities: {} }), /No package advisories were reported\./);
+assert.throws(() => formatAuditSummary({ error: { code: 'ENETWORK' } }), /valid vulnerability report/);
+assert.throws(() => formatAuditSummary({}), /valid vulnerability report/);
+assert.throws(() => formatAuditSummary({ vulnerabilities: [] }), /valid vulnerability report/);
+assert.equal(hasBlockingFindings(report), true);
+assert.equal(hasBlockingFindings({ vulnerabilities: { example: { severity: 'moderate' } } }), false);
+assert.equal(hasBlockingFindings({ vulnerabilities: { example: { severity: 'high' } } }), true);
 console.log('PASS: audit summary counts, fix details, clean reports and safe table cells.');

@@ -7,12 +7,15 @@ function cell(value) {
 }
 
 export function formatAuditSummary(report) {
-  const items = Object.entries(report?.vulnerabilities || {});
+  if (!report || report.error || !report.vulnerabilities || typeof report.vulnerabilities !== 'object' || Array.isArray(report.vulnerabilities)) {
+    throw new Error('Dependency audit did not return a valid vulnerability report.');
+  }
+  const items = Object.entries(report.vulnerabilities);
   const counts = report?.metadata?.vulnerabilities || {};
   const lines = [
     '## Dependency security report',
     '',
-    `Advisories: **${items.length}** (critical ${counts.critical || 0}, high ${counts.high || 0}, moderate ${counts.moderate || 0}, low ${counts.low || 0}).`,
+    `Affected packages: **${items.length}** (critical ${counts.critical || 0}, high ${counts.high || 0}, moderate ${counts.moderate || 0}, low ${counts.low || 0}).`,
     '',
   ];
 
@@ -27,6 +30,10 @@ export function formatAuditSummary(report) {
   return `${lines.join('\n')}\n`;
 }
 
+export function hasBlockingFindings(report) {
+  return Object.values(report.vulnerabilities).some(item => ['high', 'critical'].includes(item.severity));
+}
+
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
   const reportPath = process.argv[2];
   const summaryPath = process.env.GITHUB_STEP_SUMMARY;
@@ -37,4 +44,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
     console.log(`${item.severity}: ${name}; direct=${item.isDirect}; range=${item.range}; fixAvailable=${JSON.stringify(item.fixAvailable)}`);
   }
   if (!Object.keys(report.vulnerabilities || {}).length) console.log('No package advisories reported.');
+  if (process.argv.includes('--fail-on-high') && hasBlockingFindings(report)) {
+    console.error('High or critical dependency findings must be reviewed.');
+    process.exitCode = 1;
+  }
 }
