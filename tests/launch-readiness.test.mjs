@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import frontend from '../worker/frontend.mjs';
+import { fileURLToPath } from 'node:url';
+import { buildRelease, validAssetPath } from '../scripts/release-assets.mjs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const redirect=await frontend.fetch(new Request('http://campus.test/login?view=reset'),{});
 assert.equal(redirect.status,308);assert.equal(redirect.headers.get('location'),'https://campus.test/login?view=reset');
@@ -18,4 +20,9 @@ assert(!read('public/boot.js').includes("load('/welcome-engine.js')"));
 assert(!read('public/welcome.js').includes('data:image'));
 assert(read('public/welcome.js').includes('if(busy||!form.reportValidity())return'));
 assert.equal(JSON.parse(read('wrangler.jsonc')).assets.not_found_handling,'404-page');
+const release = JSON.parse(read('public/release.json'));
+const publicDir = fileURLToPath(new URL('../public/', import.meta.url));
+assert.deepEqual(release, await buildRelease(publicDir), 'Run the release manifest command after changing public assets.');
+for (const path of Object.keys(release.assets)) assert.equal(validAssetPath(path), true);
+for (const path of ['', '/index.js', '../secret.js', 'a/../secret.js', 'a//b.js', 'https://example.test/a.js']) assert.equal(validAssetPath(path), false);
 console.log('PASS: HTTPS redirect, local preview, metadata, policy links, private-page indexing and lightweight auth entry point.');
