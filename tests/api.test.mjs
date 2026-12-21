@@ -9,6 +9,11 @@ async function call(path,method='GET',data,cookie='',extra={}){const form=data i
 assert.equal((await call('/health')).status,200);
 const signup=mail=>call('/auth/signup','POST',{name:'Test Student',email:mail,password:'test-password-12345'});
 const a=await signup('student-a@example.test'),b=await signup('student-b@example.test');assert.equal(a.status,200);assert.equal(b.status,200);assert.equal(a.body.user.login_count,1);assert(a.cookie.includes('campus_session='));assert(a.body.recoveryCode);assert.equal((await signup('student-a@example.test')).status,409);
+// Invalid saved data must be rejected without changing the account's saved version.
+for(const data of [{projects:[null]},{updates:[null]},{expenses:[null]},{projects:null},{goal:[]},{budget:false},{study:{hours:1,papers:[null]}},{progress:Object.fromEntries(Array.from({length:101},(_,i)=>['course-'+i,[]]))},{progress:JSON.parse('{"__proto__":[]}')}]){
+ assert.equal((await call('/state','PUT',{version:0,data},a.cookie)).status,400);
+}
+assert.equal((await call('/state','GET',null,a.cookie)).body.version,0);
 assert.equal((await call('/auth/signup','POST',{name:'Imposter',email:'aryamangupta55@gmail.com',password:'test-password-12345'})).status,403);
 const admin=await call('/auth/signup','POST',{name:'Owner',email:'aryamangupta55@gmail.com',password:'test-password-12345',adminCode:env.ADMIN_SETUP_TOKEN});assert.equal(admin.body.user.role,'admin');
 assert.equal((await call('/state')).status,401);assert.equal((await call('/admin/students','GET',null,a.cookie)).status,403);
