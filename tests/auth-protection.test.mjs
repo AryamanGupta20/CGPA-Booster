@@ -43,4 +43,9 @@ import vm from 'node:vm';
 function browserHarness(config){let opts,action='login';const nodes=[];const document={createElement(){const n={style:{},setAttribute(){},append(){},replaceChildren(){}};nodes.push(n);return n;}};const context={window:{turnstile:{render(el,o){opts=o;return 1;},remove(){}}},document,Campus:{api:async()=>config},setTimeout,clearTimeout};vm.runInNewContext(readFileSync(new URL('../public/auth-protection.js',import.meta.url),'utf8'),context);const controller=context.window.OrbitAuthProtection({querySelector(){return {before(){}};}},()=>action);return {controller,get options(){return opts;},setAction(value){action=value;controller.reset();}};}
 const off=browserHarness({enabled:false,siteKey:''});assert.equal(await off.controller.getToken(),'');
 const on=browserHarness({enabled:true,siteKey:'site'});await assert.rejects(()=>on.controller.getToken());assert.equal(on.options.action,'login');on.options.callback('verified');assert.equal(await on.controller.getToken(),'verified');on.setAction('signup');assert.equal(on.options.action,'signup');await assert.rejects(()=>on.controller.getToken());on.options.callback('new-token');on.options['expired-callback']();await assert.rejects(()=>on.controller.getToken());
+const oldWidget=on.options;on.setAction('login');on.options.callback('current-token');
+oldWidget['expired-callback']();oldWidget['error-callback']();oldWidget.callback('stale-token');
+assert.equal(await on.controller.getToken(),'current-token','removed widgets cannot invalidate the current token');
+on.options['error-callback']();await assert.rejects(()=>on.controller.getToken(),/unavailable/);
+on.options.callback('recovered-token');assert.equal(await on.controller.getToken(),'recovered-token');
 console.log('PASS: browser controller blocks pending/expired checks and clears tokens on form changes; mocked widget, not real Cloudflare challenge');

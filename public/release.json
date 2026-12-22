@@ -1,10 +1,10 @@
 {
-  "id": "ui-a7cd4d6443d6",
+  "id": "ui-c11320a6c06d",
   "apiContract": 1,
   "backendChanges": false,
   "assets": {
     "admin.js": "b00244fff35d59a98096fe2c02d66874bafd00b974ecbc5ea7cbebb74a981570",
-    "auth-protection.js": "539095a301ff299ba79e7a5d90b950fd41e7d8d81da2e6e4176031e8d765abdb",
+    "auth-protection.js": "777631471b51077f5a09d5a0f9ad776b61a29823e73674e0e507f8d1d4168a4d",
     "boot.js": "b0a89ef368619cde344161984cad01521dbabd8992ac927646ada671e7def02a",
     "career-data.js": "72141a892232bcc402086e30101090a6ee4ffd19fdbd414c2b197ea683eff171",
     "career-tools.js": "0dfb89624581ff95f3058cd6c1d6e4bc8cb49b58c124d98614f868b4bb0514d7",
