@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
-import {cleanPlacement,cleanOpportunity} from '../server/placement.mjs';
+import {cleanPlacement,cleanOpportunity,placementDateAt} from '../server/placement.mjs';
+assert.equal(placementDateAt(Date.parse("2026-12-31T18:29:59Z")),"2026-12-31");
+assert.equal(placementDateAt(Date.parse("2026-12-31T18:30:00Z")),"2027-01-01");
 const data={role:'frontend',language:'Hinglish',preference:'Both',mode:'Checklist',hours:1,deadline:'',jd:'',skills:{'frontend:web':{status:'Ready',hours:2,evidence:'https://example.test/project'}},custom:[],done:[],answers:{'frontend:web':{text:'Private answer',revealed:true,checks:[0]}},apps:[]};
 assert.equal(cleanPlacement(data).answers['frontend:web'].text,'Private answer');
 assert.equal(cleanPlacement({...data,round:'project'}).round,'project');

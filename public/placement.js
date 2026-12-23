@@ -1,6 +1,6 @@
 /* Private preparation state. Matching is transparent and self-reported. */
 (function(){
-const today=()=>window.CampusStudy.today(),day=s=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+'T12:00:00Z'))&&new Date(s+'T12:00:00Z').toISOString().slice(0,10)===s?Date.parse(s+'T12:00:00Z'):NaN;
+const today=(at=Date.now())=>new Date(Number(at)+330*60*1000).toISOString().slice(0,10),day=s=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+'T12:00:00Z'))&&new Date(s+'T12:00:00Z').toISOString().slice(0,10)===s?Date.parse(s+'T12:00:00Z'):NaN;
 const fresh=(j,now=today())=>j.status==='Ready'&&Number.isFinite(day(j.checked))&&day(j.checked)<=day(now)&&day(now)-day(j.checked)<=14*86400000&&day(j.expires)>=day(now)&&(!j.deadline||day(j.deadline)>=day(now));
 const cat=()=>window.CAMPUS_CAREERS;
 function skills(state){const role=cat().roles.find(r=>r.id===state.role);return role?[...role.steps.map(id=>({id,label:cat().steps[id].title})),...(state.custom||[]).filter(s=>s.role===role.id)]:[];}
@@ -17,7 +17,7 @@ function eligibility(job,profile={}) {
  return [check('Degree',job.degrees||[],profile.degree),check('Graduation year',job.years||[],profile.year),check('Experience level',job.experience?[job.experience]:[],profile.experience)];
 }
 function routeStatus(r,now=today()){if(r.routeStatus==='Closed'||(r.deadline&&r.deadline<now))return 'Closed';if(r.routeStatus!=='Open')return 'Dates not announced';return fresh(r,now)?'Open':'Needs a fresh check';}
-window.CampusPlacement={fresh,skills,prep,eligibility,routeStatus};
+window.CampusPlacement={today,fresh,skills,prep,eligibility,routeStatus};
 window.createCampusPlacement=function({root,screen,initial,content,resources,save,render,getCareer}){
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe=u=>{try{const x=new URL(u);return x.protocol==='https:'&&!x.username&&!x.password?x.href:'';}catch{return '';}};
