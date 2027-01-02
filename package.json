@@ -21,7 +21,7 @@
     "release:manifest": "node scripts/write-release.mjs"
   },
   "devDependencies": {
-    "wrangler": "4.173.1"
+    "wrangler": "4.177.0"
   },
   "cloudflare": {
     "bindings": {
@@ -32,5 +32,8 @@
         "description": "Stores student accounts, app data and small private help attachments."
       }
     }
+  },
+  "overrides": {
+    "ws": "8.23.4"
   }
 }
