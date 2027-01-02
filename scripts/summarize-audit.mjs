@@ -5,6 +5,17 @@ import { fileURLToPath } from 'node:url';
 function cell(value) {
   return String(value ?? '').replace(/[|\r\n]/g, ' ').trim() || 'Not listed';
 }
+function advisoryList(via) {
+  if (!Array.isArray(via) || !via.length) return 'Not listed';
+  return via.map(item => {
+    if (typeof item === 'string') return cell(item);
+    const title = cell(item?.title || item?.name || 'Security advisory');
+    const url = typeof item?.url === 'string' && /^https:\/\/(?:github\.com\/advisories|www\.npmjs\.com\/advisories)\//.test(item.url)
+      ? cell(item.url)
+      : '';
+    return url ? title + ' (' + url + ')' : title;
+  }).join('; ');
+}
 
 export function formatAuditSummary(report) {
   if (!report || report.error || !report.vulnerabilities || typeof report.vulnerabilities !== 'object' || Array.isArray(report.vulnerabilities)) {
@@ -21,11 +32,11 @@ export function formatAuditSummary(report) {
 
   if (!items.length) return [...lines, 'No package advisories were reported.', ''].join('\n');
 
-  lines.push('| Package | Severity | Direct | Affected versions | Fix available |');
-  lines.push('| --- | --- | --- | --- | --- |');
+  lines.push('| Package | Severity | Direct | Affected versions | Fix available | Advisories |');
+  lines.push('| --- | --- | --- | --- | --- | --- |');
   for (const [name, item] of items) {
     const fix = item.fixAvailable === true ? 'Yes' : item.fixAvailable ? JSON.stringify(item.fixAvailable) : 'No';
-    lines.push(`| ${cell(name)} | ${cell(item.severity)} | ${item.isDirect ? 'Yes' : 'No'} | ${cell(item.range)} | ${cell(fix)} |`);
+    lines.push(`| ${cell(name)} | ${cell(item.severity)} | ${item.isDirect ? 'Yes' : 'No'} | ${cell(item.range)} | ${cell(fix)} | ${advisoryList(item.via)} |`);
   }
   return `${lines.join('\n')}\n`;
 }
